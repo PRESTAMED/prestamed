@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 
 export type AppEnv = "development" | "preview" | "production";
 
@@ -9,7 +9,8 @@ export function appEnv(): AppEnv {
 }
 
 export function baseUrl(): string {
-  return (process.env.APP_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
+  const vercel = process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL;
+  return (process.env.APP_BASE_URL || (vercel ? `https://${vercel}` : "http://localhost:3000")).replace(/\/$/, "");
 }
 
 let ephemeralSecret: string | null = null;
@@ -20,6 +21,12 @@ export function signingSecret(): string {
   if (s && s.length >= 32) return s;
   if (appEnv() === "production") {
     throw new Error("APP_SIGNING_SECRET manquant ou trop court (>= 32 caractères requis).");
+  }
+  // Préversion de démonstration (données fictives) : secret stable entre instances, dérivé du projet Vercel.
+  // Prévisible, donc INTERDIT dès qu'il y a de vraies données : définir APP_SIGNING_SECRET et retirer ALLOW_DEMO_SECRET.
+  if (appEnv() === "preview" && process.env.ALLOW_DEMO_SECRET === "true") {
+    const seed = process.env.VERCEL_PROJECT_ID || process.env.VERCEL_URL || "local";
+    return createHash("sha256").update(`prestamed-demo-secret|${seed}`).digest("hex");
   }
   if (!ephemeralSecret) {
     ephemeralSecret = randomBytes(32).toString("hex");

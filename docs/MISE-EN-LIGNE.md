@@ -23,7 +23,7 @@ Chaque étape nécessite une validation explicite de Prestamed. Aucune n'a été
    - `CRON_SECRET` (Vercel l'envoie automatiquement au cron)
    - `ANALYTICS_MODE=aggregate`
    - `TEAMS_URL_<…>` pour chaque webinaire
-3. `vercel.json` fixe déjà la région `cdg1` et le cron toutes les 10 minutes (plan Pro requis pour cette fréquence).
+3. `vercel.json` fixe la région `cdg1` et un cron **quotidien** (compatible avec la formule Hobby). Sur un compte Pro, passer `schedule` à `*/10 * * * *` : c'est indispensable pour les rappels H-1.
 
 ## 4. Recette en préversion
 1. Déployer une préversion avec `BREVO_MODE=mock` : parcours complet et `npm run report`.
