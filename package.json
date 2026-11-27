@@ -1,0 +1,39 @@
+{
+  "name": "prestamed-webinaires",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test --trace off",
+    "outbox:process": "tsx scripts/process-outbox.ts",
+    "report": "tsx scripts/report.ts",
+    "check:secrets": "tsx scripts/check-secrets.ts",
+    "attendance": "tsx scripts/import-attendance.ts",
+    "replay:link": "tsx scripts/replay-link.ts",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:secrets && npm run test:e2e"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}
