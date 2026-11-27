@@ -5,8 +5,10 @@
  */
 export const site = {
   brandName: "Prestamed",
-  /** Le logo officiel n'a pas pu être vérifié : wordmark texte provisoire. */
-  logo: { src: null as string | null, alt: "Prestamed" },
+  /** Logo officiel repris de prestamed.fr (fichier PNG du site, recadré). Demander une version SVG pour les écrans haute densité. */
+  logo: { src: "/brand/logo-prestamed.png", alt: "Prestamed – Santé, Sérénité, Conformité", width: 245, height: 59 },
+  /** Numéro affiché publiquement sur prestamed.fr (bandeau supérieur). */
+  contactPhone: { display: "01 45 35 24 24", href: "tel:+33145352424" },
   websiteUrl: "https://www.prestamed.fr/",
   legal: {
     publisher: "[À COMPLÉTER – Raison sociale, forme juridique, capital, siège, RCS/SIREN]",

@@ -2,6 +2,7 @@ import type { WebinarEvent } from "@/config/types";
 import { site } from "@/config/site";
 import { formatSlotFr, formatDuration } from "@/lib/datetime";
 import { tokens } from "@/design/tokens";
+import { baseUrl } from "@/lib/env";
 
 /**
  * Modèles d'e-mails transactionnels (HTML + texte).
@@ -37,7 +38,7 @@ function layout(preheader: string, bodyHtml: string): string {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${c.surfaceAlt};padding:24px 12px;">
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:${c.surface};border:1px solid ${c.border};border-radius:8px;">
-<tr><td style="padding:24px 32px;border-bottom:3px solid ${c.primary};font-weight:700;font-size:18px;letter-spacing:.04em;color:${c.primary};">PRESTAMED</td></tr>
+<tr><td style="padding:20px 32px;border-bottom:4px solid ${c.cyan};"><img src="${esc(baseUrl())}${tokens.logo.src}" width="${tokens.logo.width}" height="${tokens.logo.height}" alt="Prestamed" style="display:block;border:0;height:auto;max-width:180px;"></td></tr>
 <tr><td style="padding:28px 32px;font-size:16px;line-height:1.6;">${bodyHtml}</td></tr>
 <tr><td style="padding:20px 32px;border-top:1px solid ${c.border};font-size:12px;line-height:1.5;color:${c.muted};">
 Vous recevez cet e-mail suite à votre inscription à un webinaire Prestamed.<br>

@@ -1,28 +1,27 @@
 /**
- * DESIGN TOKENS PRESTAMED — VALEURS PROVISOIRES, À FAIRE VALIDER.
- *
- * Le site https://www.prestamed.fr/ n'était pas accessible depuis l'environnement
- * de développement (réseau bloqué) et aucune charte graphique n'a été fournie :
- * aucune couleur, typographie ni logo officiel n'a pu être relevé.
- * Chaque valeur ci-dessous est une proposition neutre (sobre, B2B, contrastes AA)
- * à remplacer par la charte officielle. Voir docs/DESIGN-TOKENS.md.
- *
+ * DESIGN TOKENS PRESTAMED — relevés sur https://www.prestamed.fr/ le 27/11/2026
+ * (kit Elementor global « post-23.css », styles de boutons « post-38.css »/« post-80.css »,
+ * logo officiel « LogoPrestamedStandard », pastille « Pastille_prestamed_512x512 »).
+ * Voir docs/DESIGN-TOKENS.md pour les sources détaillées et les écarts justifiés (accessibilité).
  * Ces valeurs sont dupliquées en variables CSS dans app/globals.css : modifier les deux.
  */
 export const tokens = {
-  status: "PROVISOIRE – à valider avec la charte Prestamed",
+  status: "Relevé sur prestamed.fr — à confirmer avec la charte officielle si elle existe",
   color: {
-    primary: "#0B3C5D", // bleu profond — provisoire
-    primaryHover: "#082C45",
+    primary: "#045C7C", // --e-global-color-primary / secondary
+    primaryHover: "#042D3F", // survol des boutons
+    navy: "#042D3F", // --e-global-color-accent (fond du hero)
+    cyan: "#00BDFF", // surlignage du titre et bandeau du hero
+    tealLight: "#66BDBD",
     onPrimary: "#FFFFFF",
-    accent: "#1F6E5E", // vert-bleu sourd, contraste AA sur blanc — provisoire
-    accentSoft: "#E6F2EF",
-    ink: "#14212B",
-    muted: "#4A5A67",
+    accent: "#045C7C",
+    accentSoft: "#E6F1F5", // teinte dérivée
+    ink: "#000000", // --e-global-color-text
+    muted: "#4A5560",
     surface: "#FFFFFF",
-    surfaceAlt: "#F4F7F9",
-    border: "#D5DEE5",
-    focus: "#1D5FBF",
+    surfaceAlt: "#F4F8FA", // teinte dérivée
+    border: "#E8E8E8",
+    focus: "#045C7C",
     danger: "#B42318",
     dangerSoft: "#FDECEA",
     success: "#1F7A4D",
@@ -31,7 +30,10 @@ export const tokens = {
     warningInk: "#6B4E00",
   },
   font: {
-    sans: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    display: '"Palanquin Dark", Montserrat, Arial, sans-serif', // --e-global-typography-primary (600)
+    heading: 'Montserrat, Arial, sans-serif', // --e-global-typography-secondary (600)
+    sans: '"Noto Sans", Arial, Helvetica, sans-serif', // --e-global-typography-text / accent
   },
-  radius: { button: "8px", card: "12px", input: "6px" },
+  radius: { button: "4px", card: "16px", input: "4px" },
+  logo: { src: "/brand/logo-prestamed.png", width: 245, height: 59 },
 } as const;

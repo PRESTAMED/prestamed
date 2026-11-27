@@ -7,10 +7,13 @@ import { isPublishable } from "@/lib/publication";
 export function SiteHeader() {
   return (
     <header className="site-header">
+      <div className="topbar">
+        Vous souhaitez nous contacter ? Appelez-nous au <a href={site.contactPhone.href}>{site.contactPhone.display}</a>
+      </div>
       <div className="container site-header__inner">
-        {/* Wordmark texte provisoire : remplacer par le logo officiel autorisé. */}
-        <a className="wordmark" href={site.websiteUrl} aria-label="Prestamed – site officiel (nouvel onglet)" target="_blank" rel="noopener">
-          PRESTAMED
+        <a className="logo-link" href={site.websiteUrl} target="_blank" rel="noopener">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={site.logo.src} alt={`${site.logo.alt} (site officiel, nouvel onglet)`} width={site.logo.width} height={site.logo.height} />
         </a>
         <span className="site-header__tag">Webinaires</span>
       </div>

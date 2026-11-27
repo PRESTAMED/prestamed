@@ -10,7 +10,7 @@ Chaque point doit être validé par écrit (nom, date). Aucun ne l'est à ce jou
 - [ ] Gratuité et conditions de participation (réponse FAQ)
 - [ ] Preuves sociales : uniquement avec autorisation écrite (`proofs[].authorizationRef`) ; sinon section masquée
 - [ ] Lien de prise de rendez-vous commercial (`booking.url`)
-- [ ] Charte graphique officielle et logo autorisé (voir DESIGN-TOKENS.md)
+- [x] Charte relevée sur prestamed.fr et logo officiel intégré, sur demande de Daniel Wantz (27/11/2026) ; logo SVG à fournir (voir DESIGN-TOKENS.md)
 
 ## DPO / RGPD
 
