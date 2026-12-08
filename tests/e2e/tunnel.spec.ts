@@ -195,15 +195,31 @@ test.describe("API d'inscription", () => {
 test.describe("replay", () => {
   test("replay réservé : non-inscrit bloqué, non indexé", async ({ page }) => {
     await page.goto(`${OPTIN}/replay`);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Regardez le replay du webinaire");
-    await expect(page.getByRole("heading", { name: "Replay réservé aux inscrits" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ce replay est réservé aux personnes inscrites");
+    await expect(page.getByRole("heading", { name: "Vous êtes inscrit ?" })).toBeVisible();
+    await expect(page.locator(".player")).toHaveCount(0);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     await expectNoA11yViolations(page);
   });
 
   test("replay réservé : lien signé invalide refusé", async ({ page }) => {
     await page.goto(`${OPTIN}/replay?acces=faux.jeton`);
-    await expect(page.getByRole("heading", { name: "Replay réservé aux inscrits" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ce replay est réservé aux personnes inscrites");
+  });
+
+  test("replay réservé : un inscrit voit l'état « en préparation » personnalisé", async ({ page }) => {
+    await page.goto(OPTIN);
+    await fillForm(page, uniqueEmail("replay"));
+    await page.waitForTimeout(1000);
+    await page.getByRole("button", { name: "Je m’inscris au webinaire" }).click();
+    await expect(page).toHaveURL(new RegExp(`${OPTIN}/confirmation$`));
+    await page.goto(`${OPTIN}/replay`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Camille, le replay arrive bientôt");
+    await expect(page.getByText("Le replay n'est pas encore disponible")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Au programme" })).toBeVisible();
+    await expect(page.locator("iframe")).toHaveCount(0);
+    await expectNoA11yViolations(page);
+    await expectNoHorizontalScroll(page);
   });
 
   test("replay disponible (jeu de recette) : lecteur à la demande, chapitres, ressources", async ({ page }) => {
@@ -211,6 +227,9 @@ test.describe("replay", () => {
     await expect(page.getByText("Emplacement vidéo de recette")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Chapitres" })).toBeVisible();
     await expect(page.getByText("Chapitre de test – Méthode")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "À retenir" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Passez de la méthode à votre organisation" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "À propos du replay" })).toBeVisible();
     await expect(page.getByRole("link", { name: /Ressource de test/ })).toHaveAttribute("href", "/ressources/recette.txt");
     await expect(page.locator("iframe")).toHaveCount(0);
     await expectNoA11yViolations(page);

@@ -69,6 +69,8 @@ export interface ReplayConfig {
   /** Envoyer l'e-mail « replay disponible » aux inscrits (déclenché par le cron, une seule fois). */
   notifyRegistrants: boolean;
   durationMinutes: number | null;
+  /** Fin de mise à disposition du replay (ISO 8601), à valider ; null = non communiquée. Aucune rareté fictive. */
+  availableUntil?: string | null;
   summary: string[];
   chapters: ReplayChapter[];
   resources: Resource[];
