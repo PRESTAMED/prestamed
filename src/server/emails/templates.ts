@@ -74,6 +74,19 @@ function joinBlockText(ctx: EmailContext): string {
   return `Rejoindre le webinaire sur Teams : ${ctx.joinUrl}\n(Merci de ne pas transférer ce lien : il est réservé aux personnes inscrites.)`;
 }
 
+function bookingHtml(event: WebinarEvent, intro: string): string {
+  if (!event.booking.url) return "";
+  return `<p>${esc(intro)}</p>
+${button(event.booking.url, event.booking.label)}`;
+}
+
+function bookingText(event: WebinarEvent, intro: string): string {
+  return event.booking.url ? `\n${intro}\n${event.booking.label} : ${event.booking.url}\n` : "";
+}
+
+const BOOKING_BEFORE = "Vous souhaitez évoquer votre organisation sans attendre le webinaire ? Réservez un échange de 30 minutes avec notre équipe, sans engagement.";
+const BOOKING_AFTER = "Pour appliquer la méthode à votre organisation, réservez un échange de 30 minutes avec notre équipe, sans engagement.";
+
 export function confirmationEmail(ctx: EmailContext): EmailContent {
   const { event } = ctx;
   const subject = `Votre inscription est confirmée : ${event.title}`;
@@ -85,6 +98,7 @@ export function confirmationEmail(ctx: EmailContext): EmailContent {
 ${joinBlockHtml(ctx)}
 <p><a href="${esc(ctx.icsUrl)}">Ajouter l'événement à mon agenda (.ics)</a></p>
 <p>Nous vous enverrons un rappel la veille et une heure avant le début.</p>
+${bookingHtml(event, BOOKING_BEFORE)}
 <p>À très bientôt,<br>L'équipe Prestamed</p>`,
   );
   const text = `Bonjour ${ctx.firstName},
@@ -100,7 +114,7 @@ ${joinBlockText(ctx)}
 Ajouter à mon agenda : ${ctx.icsUrl}
 
 Nous vous enverrons un rappel la veille et une heure avant le début.
-
+${bookingText(event, BOOKING_BEFORE)}
 L'équipe Prestamed`;
   return { subject, html, text };
 }
@@ -137,13 +151,14 @@ export function replayEmail(ctx: EmailContext): EmailContent {
     `<p>Bonjour ${esc(ctx.firstName)},</p>
 <p>Le replay du webinaire <strong>« ${esc(event.title)} »</strong> est disponible.</p>
 ${button(ctx.replayUrl, "Regarder le replay")}
+${bookingHtml(event, BOOKING_AFTER)}
 <p>L'équipe Prestamed</p>`,
   );
   const text = `Bonjour ${ctx.firstName},
 
 Le replay du webinaire « ${event.title} » est disponible :
 ${ctx.replayUrl}
-
+${bookingText(event, BOOKING_AFTER)}
 L'équipe Prestamed`;
   return { subject, html, text };
 }

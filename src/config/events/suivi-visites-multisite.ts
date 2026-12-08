@@ -97,8 +97,9 @@ export const suiviVisitesMultisite: WebinarEvent = {
     registrationUrl: null,
   },
   booking: {
-    url: null,
-    label: "Échanger avec Prestamed",
+    // Calendly Prestamed : « Échange découverte – Visites médicales multisite » (30 min, Teams ou téléphone).
+    url: "https://calendly.com/daniel-wantz-prestamed/30min",
+    label: "Réserver un échange de 30 min",
   },
   confirmationResource: null,
   replay: {
