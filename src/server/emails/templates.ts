@@ -85,6 +85,7 @@ function bookingText(event: WebinarEvent, intro: string): string {
 }
 
 const BOOKING_BEFORE = "Vous souhaitez évoquer votre organisation sans attendre le webinaire ? Réservez un échange de 30 minutes avec notre équipe, sans engagement.";
+const BOOKING_REMINDER = "Vous souhaitez appliquer la méthode à votre organisation ? Réservez dès maintenant un échange de 30 minutes avec notre équipe après le webinaire, sans engagement.";
 const BOOKING_AFTER = "Pour appliquer la méthode à votre organisation, réservez un échange de 30 minutes avec notre équipe, sans engagement.";
 
 export function confirmationEmail(ctx: EmailContext): EmailContent {
@@ -130,6 +131,7 @@ export function reminderEmail(ctx: EmailContext, kind: "j1" | "h1"): EmailConten
 <p><strong>Quand :</strong> ${esc(slot(event))}</p>
 ${joinBlockHtml(ctx)}
 <p>Conseil : connectez-vous quelques minutes avant le début pour vérifier votre son.</p>
+${bookingHtml(event, BOOKING_REMINDER)}
 <p>L'équipe Prestamed</p>`,
   );
   const text = `Bonjour ${ctx.firstName},
@@ -138,7 +140,7 @@ Le webinaire « ${event.title} » commence ${when}.
 Quand : ${slot(event)}
 
 ${joinBlockText(ctx)}
-
+${bookingText(event, BOOKING_REMINDER)}
 L'équipe Prestamed`;
   return { subject, html, text };
 }

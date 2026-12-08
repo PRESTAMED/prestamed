@@ -163,8 +163,9 @@ test.describe("agenda", () => {
     const body = await res.text();
     expect(body).toContain("DTSTART:20270121T100000Z");
     expect(body).not.toContain(PRIVATE_TEAMS);
+    expect(body.replace(/\r\n /g, "")).toContain("https://calendly.com/daniel-wantz-prestamed/30min");
     await page.goto(`${OPTIN}/confirmation?mode=test`);
-    await expect(page.getByRole("link", { name: /Google Agenda/ })).toHaveAttribute("href", /calendar\.google\.com/);
+    await expect(page.getByRole("link", { name: /Google Agenda/ })).toHaveAttribute("href", /calendar\.google\.com.*calendly\.com/);
     await expect(page.getByRole("link", { name: /Outlook/ })).toHaveAttribute("href", /outlook\.office\.com/);
   });
 });

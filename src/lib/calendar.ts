@@ -10,6 +10,13 @@ function calendarDescription(event: WebinarEvent, pageUrl: string): string {
     "",
     "Le lien de connexion Microsoft Teams vous est communiqué par e-mail après votre inscription.",
     `Page du webinaire : ${pageUrl}`,
+    ...(event.booking.url
+      ? [
+          "",
+          "Envie d'aller plus loin sur votre organisation ? Réservez un échange de 30 minutes avec Prestamed, sans engagement :",
+          event.booking.url,
+        ]
+      : []),
   ].join("\n");
 }
 

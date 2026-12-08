@@ -1103,3 +1103,12 @@ p {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.cta-band__alt {
+  margin: 24px 0 0;
+  font-size: 0.9375rem;
+}
+.cta-band__alt a {
+  color: var(--c-cyan);
+  font-weight: 700;
+}

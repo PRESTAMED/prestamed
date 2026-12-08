@@ -12,7 +12,7 @@ import { MESSAGES } from "@/server/registration";
 import { replayPath } from "@/server/links";
 import { RegistrationForm } from "@/components/RegistrationForm";
 import { PreviewBanner, SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { TrackView } from "@/components/Tracking";
+import { TrackView, TrackedLink } from "@/components/Tracking";
 import { Txt } from "@/components/Txt";
 
 export const dynamic = "force-dynamic";
@@ -294,6 +294,15 @@ export default async function OptInPage({ params, searchParams }: Props) {
               <a className="btn" href="#inscription">
                 Je m’inscris au webinaire
               </a>
+              {event.booking.url && (
+                <p className="cta-band__alt">
+                  Vous ne pouvez pas assister au webinaire ou souhaitez parler de votre situation dès maintenant ?{" "}
+                  <TrackedLink slug={event.slug} metric="booking_click" href={event.booking.url} external>
+                    {event.booking.label}
+                    <span className="sr-only"> (nouvel onglet)</span>
+                  </TrackedLink>
+                </p>
+              )}
             </div>
           </section>
         )}
