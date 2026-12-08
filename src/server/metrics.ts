@@ -15,6 +15,8 @@ export const CLIENT_METRICS = [
   "replay_view",
   "replay_play",
   "resource_click",
+  "share_copy",
+  "share_email",
 ] as const;
 
 export const SERVER_METRICS = ["registration_created", "registration_duplicate", "registration_rejected"] as const;

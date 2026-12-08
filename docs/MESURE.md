@@ -18,6 +18,8 @@ Compteurs agrégés `(webinaire, événement, jour)`, **sans cookie, sans IP, sa
 | `replay_view` | Page replay avec accès accordé et vidéo disponible | client |
 | `replay_play` | Lancement du lecteur | client |
 | `resource_click` | Téléchargement d'une ressource | client |
+| `share_copy` | Copie du lien d'inscription (invitation d'un collègue) | client |
+| `share_email` | Ouverture d'un e-mail d'invitation (lien public uniquement) | client |
 | Présence | Import du rapport Teams | import CSV |
 
 L'API `/api/mesure` n'accepte que cette liste fermée et rejette toute autre valeur, par exemple une chaîne contenant un e-mail.

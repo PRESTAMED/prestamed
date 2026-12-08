@@ -97,9 +97,15 @@ test.describe("inscription → confirmation", () => {
     await page.waitForTimeout(1000);
     await page.getByRole("button", { name: "Je m’inscris au webinaire" }).click();
     await expect(page).toHaveURL(new RegExp(`${OPTIN}/confirmation$`));
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Votre inscription est confirmée");
-    await expect(page.getByText("Europe/Paris (heure de Paris)")).toBeVisible();
-    await expect(page.getByText("jeudi 21 janvier 2027, de 11 h 00 à 11 h 45 (heure de Paris)")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Merci Camille, votre place est réservée !");
+    // Éléments de la page de remerciement
+    await expect(page.getByLabel("Progression de votre inscription")).toBeVisible();
+    await expect(page.getByRole("timer")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Télécharger l’invitation/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Vos prochaines étapes" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Ce que nous allons voir ensemble" })).toBeVisible();
+    await expect(page.getByLabel("Lien d'inscription à partager")).toHaveValue(new RegExp(`${OPTIN}$`));
+    await expect(page.getByRole("link", { name: /Appeler le 01 45 35 24 24/ })).toBeVisible();
     // Aucune donnée personnelle dans l'URL ni dans la page
     expect(page.url()).not.toContain("@");
     expect(page.url()).not.toMatch(/email|camille/i);
@@ -133,7 +139,7 @@ test.describe("inscription → confirmation", () => {
     await page.goto(`${OPTIN}/confirmation`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Aucune inscription trouvée sur cet appareil");
     await expect(page.getByRole("link", { name: "Accéder au formulaire d'inscription" })).toHaveAttribute("href", `${OPTIN}#inscription`);
-    await expect(page.getByText("Votre inscription est confirmée")).toHaveCount(0);
+    await expect(page.getByText("votre place est réservée")).toHaveCount(0);
   });
 
   test("cookie falsifié : pas de confirmation", async ({ page, context, baseURL }) => {
@@ -181,7 +187,7 @@ test.describe("API d'inscription", () => {
     await page.waitForTimeout(1000);
     await page.getByRole("button", { name: "Je m’inscris au webinaire" }).click();
     await expect(page).toHaveURL(new RegExp(`${OPTIN}/confirmation$`));
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Votre inscription est confirmée");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Merci Camille, votre place est réservée !");
     await ctx.close();
   });
 });

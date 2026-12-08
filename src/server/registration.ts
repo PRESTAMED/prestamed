@@ -10,7 +10,7 @@ import { jobsForNewRegistration } from "./outbox";
 import { getStore } from "./store";
 
 export type RegistrationOutcome =
-  | { ok: true; status: "created" | "existing"; registrationId: string }
+  | { ok: true; status: "created" | "existing"; registrationId: string; firstName: string }
   | { ok: false; code: "validation"; message: string; fieldErrors: FieldErrors }
   | { ok: false; code: "closed" | "spam" | "too_fast" | "rate_limited" | "unavailable"; message: string; retryAfterSec?: number };
 
@@ -91,7 +91,7 @@ export async function registerForEvent(event: WebinarEvent, req: RegistrationReq
       (id) => jobsForNewRegistration(event, id, now),
     );
     await recordMetric(event.id, result.created ? "registration_created" : "registration_duplicate");
-    return { ok: true, status: result.created ? "created" : "existing", registrationId: result.registration.id };
+    return { ok: true, status: result.created ? "created" : "existing", registrationId: result.registration.id, firstName: result.registration.firstName };
   } catch (e) {
     console.error("[registration] échec d'enregistrement", (e as Error).message);
     return { ok: false, code: "unavailable", message: MESSAGES.unavailable };

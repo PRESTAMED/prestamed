@@ -9,11 +9,16 @@ export function appEnv(): AppEnv {
 }
 
 export function baseUrl(): string {
-  const vercel = process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL;
+  // Sur un déploiement de production Vercel, l'URL stable du projet (et non l'URL propre au déploiement).
+  const vercel =
+    (process.env.VERCEL_ENV === "production" ? process.env.VERCEL_PROJECT_PRODUCTION_URL : undefined) ||
+    process.env.VERCEL_BRANCH_URL ||
+    process.env.VERCEL_URL;
   return (process.env.APP_BASE_URL || (vercel ? `https://${vercel}` : "http://localhost:3000")).replace(/\/$/, "");
 }
 
-let ephemeralSecret: string | null = null;
+// Partagé via globalThis : Next charge ce module dans plusieurs bundles (pages, routes API) d'un même processus.
+const g = globalThis as typeof globalThis & { __pmEphemeralSecret?: string };
 
 /** Secret HMAC. En production, son absence est une erreur bloquante. */
 export function signingSecret(): string {
@@ -25,14 +30,14 @@ export function signingSecret(): string {
   // Préversion de démonstration (données fictives) : secret stable entre instances, dérivé du projet Vercel.
   // Prévisible, donc INTERDIT dès qu'il y a de vraies données : définir APP_SIGNING_SECRET et retirer ALLOW_DEMO_SECRET.
   if (appEnv() === "preview" && process.env.ALLOW_DEMO_SECRET === "true") {
-    const seed = process.env.VERCEL_PROJECT_ID || process.env.VERCEL_URL || "local";
+    const seed = process.env.VERCEL_PROJECT_ID || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || "local";
     return createHash("sha256").update(`prestamed-demo-secret|${seed}`).digest("hex");
   }
-  if (!ephemeralSecret) {
-    ephemeralSecret = randomBytes(32).toString("hex");
+  if (!g.__pmEphemeralSecret) {
+    g.__pmEphemeralSecret = randomBytes(32).toString("hex");
     console.warn("[env] APP_SIGNING_SECRET absent : secret éphémère généré (développement uniquement).");
   }
-  return ephemeralSecret;
+  return g.__pmEphemeralSecret;
 }
 
 export function intEnv(name: string, fallback: number): number {

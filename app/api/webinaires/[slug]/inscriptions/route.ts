@@ -57,7 +57,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ slug: stri
     const res = body.isForm
       ? NextResponse.redirect(new URL(redirectTo, req.nextUrl.origin), 303)
       : NextResponse.json({ ok: true, status: outcome.status, redirectTo }, { status: outcome.status === "created" ? 201 : 200 });
-    const c = registrationCookie(event, outcome.registrationId);
+    const c = registrationCookie(event, outcome.registrationId, outcome.firstName);
     res.cookies.set(c.name, c.value, c.options);
     return res;
   }
