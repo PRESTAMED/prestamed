@@ -151,6 +151,17 @@ export default async function ConfirmationPage({ params, searchParams }: Props) 
                     <p className="field__hint">L&apos;invitation ne contient pas le lien de connexion : il vous est envoyé par e-mail.</p>
                   </>
                 )}
+                {event.booking.url && (
+                  <div className="booking-box">
+                    <p>
+                      <strong>Une question sur votre organisation ?</strong> Réservez un échange de 30 minutes avec notre équipe, sans engagement.
+                    </p>
+                    <TrackedLink slug={event.slug} metric="booking_click" href={event.booking.url} className="btn btn--secondary" external>
+                      {event.booking.label}
+                      <span className="sr-only"> (nouvel onglet)</span>
+                    </TrackedLink>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -296,9 +307,6 @@ export default async function ConfirmationPage({ params, searchParams }: Props) 
               ) : (
                 showDev && <p className="ph">[À COMPLÉTER – lien de prise de rendez-vous (booking.url)]</p>
               )}
-              <a className="btn btn--secondary btn--on-dark" href={site.contactPhone.href}>
-                Appeler le {site.contactPhone.display}
-              </a>
             </div>
           </div>
         </section>

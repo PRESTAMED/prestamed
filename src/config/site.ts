@@ -7,8 +7,8 @@ export const site = {
   brandName: "Prestamed",
   /** Logo officiel repris de prestamed.fr (fichier PNG du site, recadré). Demander une version SVG pour les écrans haute densité. */
   logo: { src: "/brand/logo-prestamed.png", alt: "Prestamed – Santé, Sérénité, Conformité", width: 245, height: 59 },
-  /** Numéro affiché publiquement sur prestamed.fr (bandeau supérieur). */
-  contactPhone: { display: "01 45 35 24 24", href: "tel:+33145352424" },
+  /** Contact public : prise de rendez-vous Calendly (aucun numéro de téléphone affiché, choix Prestamed). */
+  contactBooking: { href: "https://calendly.com/daniel-wantz-prestamed/30min", label: "Réservez un échange de 30 min" },
   websiteUrl: "https://www.prestamed.fr/",
   legal: {
     publisher: "[À COMPLÉTER – Raison sociale, forme juridique, capital, siège, RCS/SIREN]",

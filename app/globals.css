@@ -1112,3 +1112,32 @@ p {
   color: var(--c-cyan);
   font-weight: 700;
 }
+
+/* Encart de prise de rendez-vous (Calendly) */
+.booking-box {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--c-border);
+}
+.booking-box p {
+  margin-bottom: 12px;
+  font-size: 0.9375rem;
+}
+.booking-box--dark {
+  border: 1px solid rgb(255 255 255 / 0.2);
+  border-left: 4px solid var(--c-cyan);
+  border-radius: var(--radius-card);
+  background: rgb(255 255 255 / 0.06);
+  padding: 16px 20px;
+  max-width: 620px;
+}
+.booking-box--dark p {
+  color: #e6eef3;
+}
+.checklist__link {
+  margin-top: 10px !important;
+}
+.checklist__link a {
+  font-weight: 700;
+  color: var(--c-primary);
+}

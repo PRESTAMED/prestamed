@@ -26,7 +26,7 @@ export const recetteReplay: WebinarEvent = {
   proofs: [],
   faq: [],
   teams: { mode: "link-by-email", joinUrlEnvVar: "TEAMS_URL_RECETTE", registrationUrl: null },
-  booking: { url: null, label: "Échanger avec Prestamed" },
+  booking: { url: "https://calendly.com/daniel-wantz-prestamed/30min", label: "Réserver un échange de 30 min" },
   confirmationResource: null,
   replay: {
     status: "available",

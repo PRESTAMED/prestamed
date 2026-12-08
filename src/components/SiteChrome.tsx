@@ -8,7 +8,11 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="topbar">
-        Vous souhaitez nous contacter ? Appelez-nous au <a href={site.contactPhone.href}>{site.contactPhone.display}</a>
+        Vous souhaitez échanger avec nous ?{" "}
+        <a href={site.contactBooking.href} target="_blank" rel="noopener">
+          {site.contactBooking.label}
+          <span className="sr-only"> (nouvel onglet)</span>
+        </a>
       </div>
       <div className="container site-header__inner">
         <a className="logo-link" href={site.websiteUrl} target="_blank" rel="noopener">

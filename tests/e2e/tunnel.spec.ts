@@ -31,6 +31,11 @@ async function fillForm(page: Page, email: string) {
 }
 
 test.describe("page opt-in", () => {
+  test("lien de rendez-vous visible dès le bandeau de la page d'inscription", async ({ page }) => {
+    await page.goto(OPTIN);
+    await expect(page.locator(".hero").getByRole("link", { name: /Réserver un échange de 30 min/ })).toHaveAttribute("href", "https://calendly.com/daniel-wantz-prestamed/30min");
+  });
+
   test("affiche le hero, les sections et passe l'audit d'accessibilité", async ({ page }) => {
     const res = await page.goto(OPTIN);
     expect(res?.status()).toBe(200);
@@ -105,8 +110,9 @@ test.describe("inscription → confirmation", () => {
     await expect(page.getByRole("heading", { name: "Vos prochaines étapes" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Ce que nous allons voir ensemble" })).toBeVisible();
     await expect(page.getByLabel("Lien d'inscription à partager")).toHaveValue(new RegExp(`${OPTIN}$`));
-    await expect(page.getByRole("link", { name: /Appeler le 01 45 35 24 24/ })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Réserver un échange de 30 min/ })).toHaveAttribute("href", "https://calendly.com/daniel-wantz-prestamed/30min");
+    await expect(page.getByText("01 45 35 24 24")).toHaveCount(0);
+    await expect(page.locator(".topbar").getByRole("link", { name: /Réservez un échange de 30 min/ })).toHaveAttribute("href", "https://calendly.com/daniel-wantz-prestamed/30min");
+    await expect(page.getByRole("link", { name: /Réserver un échange de 30 min/ }).first()).toHaveAttribute("href", "https://calendly.com/daniel-wantz-prestamed/30min");
     // Aucune donnée personnelle dans l'URL ni dans la page
     expect(page.url()).not.toContain("@");
     expect(page.url()).not.toMatch(/email|camille/i);
@@ -232,6 +238,7 @@ test.describe("replay", () => {
     await expect(page.getByRole("heading", { name: "À retenir" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Passez de la méthode à votre organisation" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "À propos du replay" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Réserver un échange de 30 min/ })).toHaveCount(3);
     await expect(page.getByRole("link", { name: /Ressource de test/ })).toHaveAttribute("href", "/ressources/recette.txt");
     await expect(page.locator("iframe")).toHaveCount(0);
     await expectNoA11yViolations(page);

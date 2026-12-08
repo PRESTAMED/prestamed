@@ -102,6 +102,17 @@ export default async function OptInPage({ params, searchParams }: Props) {
                   Avec <strong><Txt value={event.speakers[0].name} /></strong>, <Txt value={event.speakers[0].role} />
                 </p>
               )}
+              {event.booking.url && (
+                <div className="booking-box booking-box--dark">
+                  <p>
+                    <strong>Vous préférez un échange direct ?</strong> Parlez de votre organisation avec un conseiller Prestamed, sans engagement.
+                  </p>
+                  <TrackedLink slug={event.slug} metric="booking_click" href={event.booking.url} className="btn btn--cyan" external>
+                    {event.booking.label}
+                    <span className="sr-only"> (nouvel onglet)</span>
+                  </TrackedLink>
+                </div>
+              )}
             </div>
 
             <div id="inscription" className="form-card" aria-labelledby="titre-form">

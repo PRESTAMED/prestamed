@@ -183,8 +183,9 @@ export default async function ReplayPage({ params, searchParams }: Props) {
                   ) : (
                     <>
                       <p>Notre équipe peut vous présenter les points clés de ce webinaire lors d&apos;un échange.</p>
-                      <a className="btn btn--secondary" href={site.contactPhone.href}>
-                        Appeler le {site.contactPhone.display}
+                      <a className="btn btn--secondary" href={site.contactBooking.href} target="_blank" rel="noopener">
+                        {site.contactBooking.label}
+                        <span className="sr-only"> (nouvel onglet)</span>
                       </a>
                     </>
                   )}
@@ -198,8 +199,9 @@ export default async function ReplayPage({ params, searchParams }: Props) {
           <section className="section">
             <div className="container narrow">
               <p>Pour toute question sur le contenu de ce webinaire, notre équipe reste à votre disposition.</p>
-              <a className="btn" href={site.contactPhone.href}>
-                Appeler le {site.contactPhone.display}
+              <a className="btn" href={site.contactBooking.href} target="_blank" rel="noopener">
+                {site.contactBooking.label}
+                <span className="sr-only"> (nouvel onglet)</span>
               </a>
             </div>
           </section>
@@ -280,6 +282,17 @@ export default async function ReplayPage({ params, searchParams }: Props) {
                     </p>
                   </div>
                 )}
+                {event.booking.url && (
+                  <div className="booking-box">
+                    <p>
+                      <strong>Appliquer la méthode chez vous ?</strong> Échangez 30 minutes avec notre équipe, sans engagement.
+                    </p>
+                    <TrackedLink slug={event.slug} metric="booking_click" href={event.booking.url} className="btn btn--block" external>
+                      {event.booking.label}
+                      <span className="sr-only"> (nouvel onglet)</span>
+                    </TrackedLink>
+                  </div>
+                )}
               </aside>
             </div>
           </section>
@@ -354,6 +367,13 @@ export default async function ReplayPage({ params, searchParams }: Props) {
                   <div>
                     <h3>Échangez avec Prestamed</h3>
                     <p>Présentez-nous votre organisation : nous regardons ensemble ce qui peut être simplifié, sans engagement.</p>
+                    {event.booking.url && (
+                      <p className="checklist__link">
+                        <TrackedLink slug={event.slug} metric="booking_click" href={event.booking.url} external>
+                          {event.booking.label} →<span className="sr-only"> (nouvel onglet)</span>
+                        </TrackedLink>
+                      </p>
+                    )}
                   </div>
                 </li>
               </ol>
@@ -378,9 +398,6 @@ export default async function ReplayPage({ params, searchParams }: Props) {
               ) : (
                 showDev && <p className="ph">[À COMPLÉTER – lien de rendez-vous validé (booking.url) : bouton « {event.booking.label} » masqué]</p>
               )}
-              <a className="btn btn--secondary btn--on-dark" href={site.contactPhone.href}>
-                Appeler le {site.contactPhone.display}
-              </a>
             </div>
           </div>
         </section>
@@ -419,7 +436,11 @@ export default async function ReplayPage({ params, searchParams }: Props) {
                   <div>
                     <p>
                       Le lecteur est hébergé par un service externe : vérifiez que votre réseau d&apos;entreprise autorise son accès, ou essayez
-                      depuis un autre navigateur. En cas de difficulté, appelez-nous au {site.contactPhone.display}.
+                      depuis un autre navigateur. En cas de difficulté,{" "}
+                      <a href={site.contactBooking.href} target="_blank" rel="noopener">
+                        réservez un échange avec notre équipe<span className="sr-only"> (nouvel onglet)</span>
+                      </a>
+                      .
                     </p>
                   </div>
                 </details>
